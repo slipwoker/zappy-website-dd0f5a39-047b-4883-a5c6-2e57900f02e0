@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <title>اكتشف كنوز الأدب العبري كله — עברית 2 (לא רשמי)</title>
+    <meta name="description" content="مكتبة رقمية شاملة تضم جميع الكتب العبرية في العالم. استكشف روائع الثقافة والأدب العبري عبر العصور والأجناس الأدبية كافة. ابدأ رحلتك الأدبية الآن!">
+    <meta name="keywords" content="תרבות וספרות, البحث عن كتب باللغة العبرية, مكتبة رقمية عبرية, أدب عبري, חיפוש ספרים">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Zappy Analytics -->
+<script>
+(function() {
+  'use strict';
+  
+  // Configuration
+  var config = {
+    websiteId: 'dd0f5a39-047b-4883-a5c6-2e57900f02e0',
+    apiUrl: 'https://api.zappy5.com/api/analytics/track',
+    sessionDuration: 30 * 60 * 1000, // 30 minutes
+    visitorDuration: 30 * 24 * 60 * 60 * 1000, // 30 days
+    trackPageViews: true,
+    trackClicks: true,
+    trackFormSubmissions: true
+  };
+  
+  // Generate or retrieve persistent visitor ID (30 days)
+  function getVisitorId() {
+    var visitorKey = 'zappy_visitor_' + config.websiteId;
+    var visitor = null;
+    
+    try {
+      visitor = localStorage.getItem(visitorKey);
+      if (visitor) {
+        var visitorData = JSON.parse(visitor);
+        var now = Date.now();
+        
+        // Check if visitor ID is still valid (30 days)
+        if (now - visitorData.created < config.visitorDuration) {
+          // Update last seen timestamp
+          visitorData.lastSeen = now;
+          localStorage.setItem(visitorKey, JSON.stringify(visitorData));
+          return visitorData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: LocalStorage not available');
+    }
+    
+    // Generate new visitor ID
+    var newVisitorId = 'zv_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      localStorage.setItem(visitorKey, JSON.stringify({
+        id: newVisitorId,
+        created: Date.now(),
+        lastSeen: Date.now()
+      }));
+    } catch (e) {
+      // Continue without local storage
+    }
+    
+    return newVisitorId;
+  }
+  
+  // Generate or retrieve session ID (30 minutes)
+  function getSessionId() {
+    var sessionKey = 'zappy_session_' + config.websiteId;
+    var session = null;
+    
+    try {
+      session = sessionStorage.getItem(sessionKey);
+      if (session) {
+        var sessionData = JSON.parse(session);
+        var now = Date.now();
+        
+        // Check if session is still valid
+        if (now - sessionData.timestamp < config.sessionDuration) {
+          // Update timestamp
+          sessionData.timestamp = now;
+          sessionStorage.setItem(sessionKey, JSON.stringify(sessionData));
+          return sessionData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: SessionStorage not available');
+    }
+    
+    // Generate new session ID
+    var newSessionId = 'zs_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({
+        id: newSessionId,
+        timestamp: Date.now()
+      }));
+    } catch (e) {
+      // Continue without session storage
+    }
+    
+    return newSessionId;
+  }
+  
+  var visitorId = getVisitorId();
+  var sessionId = getSessionId();
+  
+  // Track an event
+  function trackEvent(eventType, data) {
+    data = data || {};
+    
+    var eventData = {
+      website_id: config.websiteId,
+      event_type: eventType,
+      page_path: window.location.pathname,
+      referrer: document.referrer || 'direct',
+      visitor_id: visitorId,
+      session_id: sessionId,
+      metadata: data
+    };
+    
+    // Use sendBeacon if available (better for page unload events)
+    if (navigator.sendBeacon) {
+      var blob = new Blob([JSON.stringify(eventData)], { type: 'application/json' });
+      navigator.sendBeacon(config.apiUrl, blob);
+    } else {
+      // Fallback to fetch
+      fetch(config.apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(eventData),
+        keepalive: true
+      }).catch(function(error) {
+        console.warn('Zappy Analytics: Failed to track event', error);
+      });
+    }
+  }
+  
+  // Track page view
+  if (config.trackPageViews) {
+    trackEvent('pageview', {
+      title: document.title,
+      url: window.location.href
+    });
+  }
+  
+  // Track clicks on important elements
+  if (config.trackClicks) {
+    document.addEventListener('click', function(e) {
+      var target = e.target;
+      
+      // Track button clicks (counted as actions)
+      if (target.tagName === 'BUTTON' || target.closest('button')) {
+        var button = target.tagName === 'BUTTON' ? target : target.closest('button');
+        trackEvent('click', {
+          element: 'button',
+          text: button.textContent.trim().substring(0, 100),
+          id: button.id || null,
+          class: button.className || null
+        });
+      }
+      
+      // Track link clicks (navigation - not counted as actions)
+      else if (target.tagName === 'A' || target.closest('a')) {
+        var link = target.tagName === 'A' ? target : target.closest('a');
+        trackEvent('navigation', {
+          element: 'link',
+          text: link.textContent.trim().substring(0, 100),
+          href: link.href,
+          external: link.hostname !== window.location.hostname
+        });
+      }
+    }, true);
+  }
+  
+  // Track form submissions
+  if (config.trackFormSubmissions) {
+    document.addEventListener('submit', function(e) {
+      var form = e.target;
+      
+      trackEvent('form_submit', {
+        form_id: form.id || null,
+        form_name: form.name || null,
+        form_action: form.action || null,
+        form_method: form.method || 'GET'
+      });
+    }, true);
+  }
+  
+  // Track time on page (send on page unload)
+  var pageLoadTime = Date.now();
+  
+  window.addEventListener('beforeunload', function() {
+    var timeOnPage = Math.floor((Date.now() - pageLoadTime) / 1000); // in seconds
+    
+    trackEvent('page_unload', {
+      time_on_page: timeOnPage,
+      page_path: window.location.pathname
+    });
+  });
+  
+  // Expose tracking function globally for custom events
+  window.zappyAnalytics = {
+    track: trackEvent,
+    getVisitorId: function() { return visitorId; },
+    getSessionId: function() { return sessionId; }
+  };
+  
+})();
+</script>
+<!-- End Zappy Analytics -->
+    <meta property="og:title" content="اكتشف كنوز الأدب العبري كله — עברית 2 (לא רשמי)">
+    <meta property="og:description" content="مكتبة رقمية شاملة تضم جميع الكتب العبرية في العالم. استكشف روائع الثقافة والأدب العبري عبر العصور والأجناس الأدبية كافة. ابدأ رحلتك الأدبية الآن!">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="اكتشف كنوز الأدب العبري كله — עברית 2 (לא רשמי)">
+    <meta name="twitter:description" content="مكتبة رقمية شاملة تضم جميع الكتب العبرية في العالم. استكشف روائع الثقافة والأدب العبري عبر العصور والأجناس الأدبية كافة. ابدأ رحلتك الأدبية الآن!">
+    <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SA">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Cookie Consent -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+    <!-- Mickidum Accessibility Toolbar -->
+    <script src="https://cdn.jsdelivr.net/gh/mickidum/acc_toolbar/acctoolbar/acctoolbar.min.js"></script>
+    <link rel="stylesheet" href="/styles.css">
+
+    <style id="zappy-dropdown-submenu-styles">
+      /* ========== DESKTOP DROPDOWN SUBMENU STYLES ========== */
+      /* Base styles for dropdown submenus - parent must be positioned */
+      .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { position: relative; }
+      /* Submenu base - hidden by default */
+      .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { display: block !important; position: absolute !important; top: 100%; left: 0; min-width: 220px; background: white; border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); padding: 8px 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1000; list-style: none; pointer-events: none; }
+      /* CRITICAL: Desktop hover styles to show dropdown */
+      .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Submenu item styling */
+      .sub-menu li { list-style: none; margin: 0; padding: 0; }
+      .sub-menu a { display: block !important; padding: 10px 16px !important; color: var(--text-dark, #333) !important; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 0.2s; }
+      .sub-menu .zappy-nav-child > a { padding-left: 28px !important; font-size: 0.9em !important; opacity: 0.85 !important; }
+      [dir="rtl"] .sub-menu .zappy-nav-child > a, html[lang="he"] .sub-menu .zappy-nav-child > a, html[lang="ar"] .sub-menu .zappy-nav-child > a { padding-left: 10px !important; padding-right: 28px !important; }
+      .sub-menu .zappy-nav-parent > a { font-weight: 600 !important; }
+      .sub-menu a:hover { background-color: #f5f5f5; }
+      /* RTL (Hebrew/Arabic) dropdown positioning */
+      [dir="rtl"] .nav-menu .sub-menu, [dir="rtl"] nav .sub-menu, [dir="rtl"] .navbar .sub-menu, html[lang="he"] .nav-menu .sub-menu, html[lang="he"] nav .sub-menu, html[lang="he"] .navbar .sub-menu, html[lang="ar"] .nav-menu .sub-menu, html[lang="ar"] nav .sub-menu, html[lang="ar"] .navbar .sub-menu { left: auto !important; right: 0 !important; }
+      /* Hide empty dropdown menus (exclude catalog sub-menus that use <a> children instead of <li>) */
+      .sub-menu:empty, .sub-menu:not(:has(li:not(.zappy-hidden-menu-item))):not(:has(> a)), .sub-menu:not(:has(li)):not(:has(> a)) { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      /* Desktop: show submenu on Menu Group hover */
+      li:has(.menu-group-title):hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Menu Group title styling */
+      .nav-menu > li > .menu-group-title, #navMenu > li > .menu-group-title { display: inline-block; padding: 0.5rem 1rem; cursor: default; user-select: none; }
+      
+      /* ========== MOBILE SUBMENU STYLES ========== */
+      @media (max-width: 768px) {
+        .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { position: static !important; transform: none !important; box-shadow: none !important; background: transparent !important; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; padding: 0 !important; border-radius: 0 !important; }
+        .navbar .sub-menu.mobile-expanded, .nav-menu .sub-menu.mobile-expanded, #navMenu .sub-menu.mobile-expanded { max-height: none !important; overflow-y: visible !important; opacity: 1 !important; visibility: visible !important; padding: 8px 0 8px 16px !important; }
+        [dir="rtl"] .sub-menu.mobile-expanded, html[lang="he"] .sub-menu.mobile-expanded { padding: 8px 16px 8px 0 !important; }
+        /* Disable hover behavior on mobile */
+        .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 0; visibility: hidden; pointer-events: none; }
+        .nav-menu li > .sub-menu.mobile-expanded, nav li > .sub-menu.mobile-expanded, .navbar li > .sub-menu.mobile-expanded, #navMenu li > .sub-menu.mobile-expanded { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+        .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { display: flex !important; flex-wrap: wrap !important; align-items: center !important; position: relative !important; min-height: 44px !important; }
+        .nav-menu li:has(.sub-menu) > a, nav li:has(.sub-menu) > a, .navbar li:has(.sub-menu) > a, #navMenu li:has(.sub-menu) > a { flex: 1 !important; min-width: 0 !important; }
+        .nav-menu li:has(.sub-menu) > .menu-group-title, nav li:has(.sub-menu) > .menu-group-title, .navbar li:has(.sub-menu) > .menu-group-title, #navMenu li:has(.sub-menu) > .menu-group-title { flex: 1 !important; min-width: 0 !important; padding: 0 !important; line-height: inherit !important; }
+        .nav-menu li:has(.sub-menu) > .sub-menu, nav li:has(.sub-menu) > .sub-menu, .navbar li:has(.sub-menu) > .sub-menu, #navMenu li:has(.sub-menu) > .sub-menu { flex-basis: 100% !important; width: 100% !important; }
+        .nav-menu li:has(.sub-menu) > a [class*="chevron"], .nav-menu li:has(.sub-menu) > a [class*="arrow"], .nav-menu li:has(.sub-menu) > a .fa-chevron-down, .nav-menu li:has(.sub-menu) > a .fa-angle-down, nav li:has(.sub-menu) > a [class*="chevron"], nav li:has(.sub-menu) > a [class*="arrow"], #navMenu li:has(.sub-menu) > a [class*="chevron"], #navMenu li:has(.sub-menu) > a [class*="arrow"] { display: none !important; visibility: hidden !important; }
+        .mobile-submenu-toggle { display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; height: auto !important; background: transparent !important; border: none !important; cursor: pointer !important; color: var(--text-dark) !important; position: static !important; flex-shrink: 0 !important; align-self: stretch !important; z-index: 2 !important; padding: 0 !important; margin: 0 !important; }
+        .mobile-submenu-toggle::after { content: '' !important; width: 0 !important; height: 0 !important; border-left: 6px solid transparent !important; border-right: 6px solid transparent !important; border-top: 7px solid currentColor !important; transition: transform 0.3s ease !important; }
+        .mobile-submenu-toggle.expanded::after { transform: rotate(180deg) !important; }
+        .sub-menu a { padding: 10px 0 !important; display: block !important; color: var(--text-dark) !important; white-space: normal !important; }
+        .sub-menu .zappy-nav-child > a { padding-left: 28px !important; font-size: 0.9em !important; opacity: 0.85 !important; }
+        [dir="rtl"] .sub-menu .zappy-nav-child > a, html[lang="he"] .sub-menu .zappy-nav-child > a, html[lang="ar"] .sub-menu .zappy-nav-child > a { padding-left: 0 !important; padding-right: 28px !important; }
+        .sub-menu .zappy-nav-parent > a { font-weight: 600 !important; }
+        .nav-menu.active, #navMenu.active { max-width: 100vw !important; overflow-x: hidden !important; box-sizing: border-box !important; }
+        .navbar .sub-menu li a, nav.navbar .sub-menu li a, .zappy-products-dropdown .sub-menu a { color: var(--text-dark) !important; }
+      }
+      @media (min-width: 769px) { .mobile-submenu-toggle { display: none !important; } }
+    </style>
+
+    <style id="zappy-widget-visibility">
+      #mic-access-tool-general-button, .mic-access-tool-general-button,
+      #mic-init-access-tool .mic-access-tool-general-button, #mic-init-access-tool #mic-access-tool-general-button,
+      ._access-icon, #mic-access-tool-box, .mic-access-tool-box,
+      #mic-init-access-tool #mic-access-tool-box, div[id*="mic-access-tool-box"], ._access-menu {
+        display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;
+      }
+    </style>
+</head>
+<body>
+
+
+    <div class="mobile-search-panel" id="mobile-search-panel">
+      <div class="search-wrapper">
+        <input type="text" id="mobile-search-input" placeholder="חיפוש מוצרים..." autocomplete="off">
+        <button class="search-submit" id="mobile-search-submit" title="חיפוש">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+        </button>
+        <button class="close-search" id="close-mobile-search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="search-results" id="mobile-search-results"></div>
+    </div>
+  
+<script>window.ZAPPY_WEBSITE_ID = "dd0f5a39-047b-4883-a5c6-2e57900f02e0";window.ZAPPY_API_BASE = (window.location.pathname.includes('/preview') ? "https://api.zappy5.com" : "https://api.zappy5.com");</script>
+  <nav class="navbar" dir="rtl">
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display: none;">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+
+  <button class="phone-header-btn" data-phone="[business_phone]" aria-label="Call">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+    </svg>
+  </button>
+
+  <div class="nav-container">
+    <div class="nav-right-group"><div class="nav-brand">
+      <a href="/" class="logo-link">
+        <img src="/assets/2-logo.webp" alt="עברית 2 (לא רשמי)" class="logo">
+      </a>
+    </div><ul class="nav-menu" id="navMenu">
+
+    <li class="menu-item-has-children zappy-products-dropdown">
+      <a href="/ar/products">
+        מוצרים
+        <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9l6 6 6-6"></path>
+        </svg>
+      </a>
+      <ul class="sub-menu" id="zappy-nav-category-links">
+        <li><a href="/ar/products">כל המוצרים</a></li>
+        <!-- Categories will be loaded dynamically -->
+      </ul>
+    </li>
+  <li><a href="/features">المميزات</a></li><li><a href="/about">من نحن</a></li><li><a href="/contact">اتصل بنا</a></li></ul><div class="nav-ecommerce-icons nav-icons-left"><div class="nav-search-box">
+    <input type="text" class="nav-search-input" id="nav-search-input" placeholder="חיפוש מוצרים..." autocomplete="off">
+    <button class="nav-search-btn" id="nav-search-btn" title="חיפוש">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+    </button>
+    <div class="nav-search-results" id="nav-search-results"></div>
+  </div></div><div class="nav-ecommerce-icons nav-icons-right"><button class="nav-search-toggle" id="mobile-search-toggle" title="חיפוש"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg></button></div></div>
+
+    
+
+    
+  </div>
+</nav>
+
+    <nav class="zappy-catalog-menu rtl" id="zappy-catalog-menu" dir="rtl" style="display:none">
+      <div class="catalog-menu-container">
+        <a href="/ar/products" class="catalog-menu-item catalog-menu-all">כל המוצרים</a>
+        <div class="catalog-menu-categories" id="zappy-category-links">
+          <!-- Categories will be loaded dynamically -->
+        </div>
+      </div>
+    </nav>
+  
+<script>
+
+// Navbar Mobile Menu Toggle and Contrast Fix
+(function() {
+  // Use 'load' event instead of 'DOMContentLoaded' to ensure we run AFTER all other scripts
+  window.addEventListener('load', function() {
+    
+    // FIX MOBILE BUTTON CONTRAST
+    // Detect navbar background color and apply contrasting color to mobile buttons
+    const navbar = document.querySelector('.navbar, nav, header');
+    if (!navbar) {
+      console.log('[Navbar] Navbar element not found');
+      return;
+    }
+    
+    // DECLARE VARIABLES EARLY to avoid Temporal Dead Zone errors
+    // These are used in multiple places below
+    let mobileToggle = document.getElementById('mobileToggle') ||
+                       document.querySelector('.mobile-toggle') ||
+                       document.querySelector('.hamburger') ||
+                       document.querySelector('.hamburger-menu') ||
+                       document.querySelector('.menu-toggle') ||
+                       document.querySelector('.burger-menu') ||
+                       document.querySelector('[aria-label="Menu"]') ||
+                       document.querySelector('[aria-label="תפריט"]');
+    
+    const phoneBtn = document.querySelector('.phone-header-btn');
+    
+    const computedStyle = window.getComputedStyle(navbar);
+    let bgColor = computedStyle.backgroundColor;
+    
+    console.log('[Navbar] Initial navbar background:', bgColor);
+    
+    // Check if background is transparent or rgba with 0 alpha
+    const isTransparent = bgColor === 'transparent' || 
+                         bgColor === 'rgba(0, 0, 0, 0)' ||
+                         (bgColor.startsWith('rgba') && bgColor.includes(', 0)'));
+    
+    if (isTransparent) {
+      // Check for background-image or gradient
+      const bgImage = computedStyle.backgroundImage;
+      if (bgImage && bgImage !== 'none') {
+        console.log('[Navbar] Navbar has background image/gradient, using dark text');
+        bgColor = 'rgb(240, 240, 240)'; // Assume light background
+      } else {
+        // Transparent navbar - check body background
+        const bodyBg = window.getComputedStyle(document.body).backgroundColor;
+        console.log('[Navbar] Navbar transparent, using body background:', bodyBg);
+        bgColor = bodyBg;
+      }
+    }
+    
+    // Calculate luminance to determine if background is light or dark
+    const rgb = bgColor.match(/\d+/g);
+    if (rgb && rgb.length >= 3) {
+      const r = parseInt(rgb[0]);
+      const g = parseInt(rgb[1]);
+      const b = parseInt(rgb[2]);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      
+      // Mobile button colors are set by Claude's AI-generated CSS (same as .nav-menu a)
+      // No dynamic color overrides needed - colors come from the generated navbar CSS
+      console.log('[Navbar] Mobile button colors preserved from Claude CSS (luminance:', luminance.toFixed(2) + ')');
+      
+      // FIX ICON SIZES - Ensure SVGs are properly sized and visible
+      // INJECT CRITICAL CSS TO OVERRIDE ANY CONFLICTING RULES
+      const criticalCSS = document.createElement('style');
+      criticalCSS.id = 'zappy-mobile-nav-fix';
+      const htmlLang = document.documentElement.lang || 'en';
+      const htmlDir = document.documentElement.dir || 'ltr';
+      // Check both dir attribute AND lang for RTL detection
+      // dir="rtl" is the most reliable indicator
+      const isRTL = htmlDir === 'rtl' || htmlLang === 'he' || htmlLang === 'ar';
+      
+      criticalCSS.textContent = `
+        /* Hide mobile buttons on desktop, show only on mobile */
+        @media (min-width: 769px) {
+          .mobile-toggle,
+          .phone-header-btn {
+            display: none !important;
+          }
+        }
+        
+        /* Show and position mobile buttons correctly on mobile */
+        @media (max-width: 768px) {
+          .mobile-toggle,
+          .phone-header-btn {
+            position: absolute !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            z-index: 1001 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 36px !important;
+            height: 36px !important;
+            border-radius: 50% !important;
+            border: none !important;
+            cursor: pointer !important;
+            padding: 6px !important;
+            background: none !important;
+            color: var(--nav-text, var(--text-dark)) !important;
+          }
+          
+          /* LTR positioning (default): hamburger LEFT, phone RIGHT */
+          html:not([dir="rtl"]):not([lang="he"]):not([lang="ar"]) .mobile-toggle,
+          html[dir="ltr"] .mobile-toggle {
+            left: 12px !important;
+            right: auto !important;
+          }
+          html:not([dir="rtl"]):not([lang="he"]):not([lang="ar"]) .phone-header-btn,
+          html[dir="ltr"] .phone-header-btn {
+            right: 12px !important;
+            left: auto !important;
+          }
+          
+          /* RTL positioning: hamburger RIGHT, phone LEFT */
+          html[dir="rtl"] .mobile-toggle,
+          html[lang="he"] .mobile-toggle,
+          html[lang="ar"] .mobile-toggle {
+            right: 12px !important;
+            left: auto !important;
+          }
+          html[dir="rtl"] .phone-header-btn,
+          html[lang="he"] .phone-header-btn,
+          html[lang="ar"] .phone-header-btn {
+            left: 12px !important;
+            right: auto !important;
+          }
+          
+          /* CRITICAL: Ensure nav-container has min-height on mobile */
+          /* All children are positioned absolutely/fixed on mobile, so height:auto collapses to 0 */
+          .nav-container {
+            min-height: 70px !important;
+            position: relative !important;
+          }
+          
+          /* Ensure SVG icons are properly sized and inherit color */
+          .mobile-toggle svg,
+          .phone-header-btn svg {
+            width: 24px !important;
+            height: 24px !important;
+            /* Don't force display - let JavaScript control hamburger/close toggle */
+          }
+          
+          /* Reset nav-cta-container on mobile - remove desktop box-shadow/padding */
+          /* that creates a visible ghost box when CTA button is hidden */
+          .nav-cta-container {
+            box-shadow: none !important;
+            padding: 0 !important;
+          }
+          
+          /* Hide nav-cta-container entirely on mobile when there's no lang-switcher */
+          /* (only the CTA button is inside, and it's hidden on mobile) */
+          .nav-cta-container:not(:has(.lang-switcher)) {
+            display: none !important;
+          }
+          
+          /* CRITICAL: Prevent hero image fade gradient from bleeding over headline text */
+          /* The .image-fade-gradient has bottom: -30px (extends below parent) */
+          /* On mobile stacked layout, this overlaps the h1 text below the image */
+          .hero-image-column {
+            overflow: hidden !important;
+          }
+          .image-fade-gradient {
+            bottom: 0 !important;
+          }
+          
+          /* Hide desktop language switcher on mobile - hamburger menu handles it */
+          /* High specificity to override stored CSS */
+          .lang-switcher,
+          .nav-cta-container .lang-switcher,
+          .nav-container .lang-switcher,
+          .navbar .lang-switcher,
+          .navbar .nav-cta-container .lang-switcher {
+            display: none !important;
+          }
+        }
+      `;
+      
+      // Remove existing fix if present and inject new one
+      const existing = document.getElementById('zappy-mobile-nav-fix');
+      if (existing) existing.remove();
+      document.head.appendChild(criticalCSS);
+      
+      console.log('[Navbar] Critical CSS injected for mobile nav positioning');
+      
+      // ONLY apply inline positioning styles on mobile viewport
+      // On desktop, the CSS handles hiding these buttons with display: none
+      // Inline styles were breaking desktop layout by overriding CSS
+      const isMobileViewport = window.innerWidth <= 768;
+      
+      if (mobileToggle) {
+        // Icon sizing applies to all viewports for consistency
+        const hamburgerIcon = mobileToggle.querySelector('.hamburger-icon');
+        const closeIcon = mobileToggle.querySelector('.close-icon');
+        
+        if (hamburgerIcon) {
+          hamburgerIcon.style.setProperty('width', '24px', 'important');
+          hamburgerIcon.style.setProperty('height', '24px', 'important');
+          hamburgerIcon.style.setProperty('display', 'block', 'important'); // Show hamburger by default
+        }
+        if (closeIcon) {
+          closeIcon.style.setProperty('width', '24px', 'important');
+          closeIcon.style.setProperty('height', '24px', 'important');
+          closeIcon.style.setProperty('display', 'none', 'important'); // Hide close icon by default
+        }
+        
+        // ONLY set positioning inline styles on mobile
+        if (isMobileViewport) {
+          mobileToggle.style.setProperty('position', 'absolute', 'important');
+          mobileToggle.style.setProperty('top', '50%', 'important');
+          mobileToggle.style.setProperty('transform', 'translateY(-50%)', 'important');
+          mobileToggle.style.setProperty('z-index', '1001', 'important');
+          
+          // Clear any inline left/right so CSS can take over based on html[dir]
+          mobileToggle.style.removeProperty('left');
+          mobileToggle.style.removeProperty('right');
+          
+          console.log('[Navbar] Mobile toggle positioning applied (mobile viewport)');
+        } else {
+          // On desktop, clear any positioning styles to let CSS handle it
+          mobileToggle.style.removeProperty('position');
+          mobileToggle.style.removeProperty('top');
+          mobileToggle.style.removeProperty('transform');
+          mobileToggle.style.removeProperty('z-index');
+          mobileToggle.style.removeProperty('left');
+          mobileToggle.style.removeProperty('right');
+          console.log('[Navbar] Desktop viewport - cleared mobile toggle inline positioning');
+        }
+      }
+      
+      if (phoneBtn) {
+        // Icon sizing applies to all viewports
+        const phoneIcon = phoneBtn.querySelector('svg');
+        if (phoneIcon) {
+          phoneIcon.style.width = '24px';
+          phoneIcon.style.height = '24px';
+          phoneIcon.setAttribute('width', '24');
+          phoneIcon.setAttribute('height', '24');
+        }
+        
+        // ONLY set positioning inline styles on mobile
+        if (isMobileViewport) {
+          phoneBtn.style.setProperty('position', 'absolute', 'important');
+          phoneBtn.style.setProperty('top', '50%', 'important');
+          phoneBtn.style.setProperty('transform', 'translateY(-50%)', 'important');
+          phoneBtn.style.setProperty('z-index', '1001', 'important');
+          
+          // Clear any inline left/right so CSS can take over based on html[dir]
+          phoneBtn.style.removeProperty('left');
+          phoneBtn.style.removeProperty('right');
+          
+          console.log('[Navbar] Phone button positioning applied (mobile viewport)');
+        } else {
+          // On desktop, clear any positioning styles to let CSS handle it
+          phoneBtn.style.removeProperty('position');
+          phoneBtn.style.removeProperty('top');
+          phoneBtn.style.removeProperty('transform');
+          phoneBtn.style.removeProperty('z-index');
+          phoneBtn.style.removeProperty('left');
+          phoneBtn.style.removeProperty('right');
+          console.log('[Navbar] Desktop viewport - cleared phone button inline positioning');
+        }
+      }
+    } else {
+      console.log('[Navbar] Could not parse background color:', bgColor);
+    }
+    
+    // MOBILE MENU TOGGLE
+    // Re-query in case DOM changed (mobileToggle already declared at top of function)
+    mobileToggle = document.getElementById('mobileToggle') ||
+                   document.querySelector('.mobile-toggle') ||
+                   document.querySelector('.hamburger') ||
+                   document.querySelector('.hamburger-menu') ||
+                   document.querySelector('.menu-toggle') ||
+                   document.querySelector('.burger-menu') ||
+                   document.querySelector('[aria-label="Menu"]') ||
+                   document.querySelector('[aria-label="תפריט"]');
+    
+    // EXPANDED SEARCH: Find nav menu by ID or class
+    const navMenu = document.getElementById('navMenu') ||
+                  document.querySelector('.nav-menu') ||
+                  document.querySelector('.nav-links') ||
+                  document.querySelector('nav ul:not(.submenu)');
+    
+    if (!mobileToggle || !navMenu) {
+      console.log('[Navbar] Mobile toggle or menu not found:', { toggle: !!mobileToggle, menu: !!navMenu });
+      return;
+    }
+    
+    // Ensure navMenu has ID for CSS targeting
+    if (!navMenu.id) {
+      navMenu.id = 'navMenu';
+    }
+    
+    console.log('[Navbar] Initializing mobile menu...');
+    
+    // Remove any existing event listeners by cloning the button
+    const newToggle = mobileToggle.cloneNode(true);
+    mobileToggle.parentNode.replaceChild(newToggle, mobileToggle);
+    
+    // Toggle menu on button click - use newToggle now
+    newToggle.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      const hamburgerIcon = this.querySelector('.hamburger-icon');
+      const closeIcon = this.querySelector('.close-icon');
+      const isActive = navMenu.classList.contains('active');
+      
+      if (isActive) {
+        // Close menu
+        navMenu.classList.remove('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'block', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'none', 'important');
+        document.body.style.overflow = '';
+        console.log('[Navbar] Menu closed');
+      } else {
+        // Open menu
+        navMenu.classList.add('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'none', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'block', 'important');
+        document.body.style.overflow = 'hidden';
+        console.log('[Navbar] Menu opened');
+      }
+    });
+    
+    // Close menu when clicking nav links (but NOT dropdown toggles)
+    const navLinks = navMenu.querySelectorAll('a');
+    navLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        // Don't close if it's a dropdown child (unless it's a real navigation link)
+        if (this.getAttribute('href') === '#') return;
+        
+        const hamburgerIcon = newToggle.querySelector('.hamburger-icon');
+        const closeIcon = newToggle.querySelector('.close-icon');
+        
+        navMenu.classList.remove('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'block', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'none', 'important');
+        document.body.style.overflow = '';
+        console.log('[Navbar] Menu closed (link clicked)');
+      });
+    });
+    
+    // DROPDOWN MENU TOGGLE (for mobile and touch devices)
+    var dropdownToggles = navMenu.querySelectorAll('.dropdown-toggle');
+    dropdownToggles.forEach(function(toggle) {
+      toggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var parent = this.closest('.nav-dropdown');
+        if (!parent) return;
+        
+        // Close other open dropdowns at the same level
+        var siblings = parent.parentNode.querySelectorAll('.nav-dropdown.open');
+        siblings.forEach(function(sib) {
+          if (sib !== parent) sib.classList.remove('open');
+        });
+        
+        parent.classList.toggle('open');
+        console.log('[Navbar] Dropdown toggled:', parent.classList.contains('open') ? 'open' : 'closed');
+      });
+    });
+    
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.nav-dropdown')) {
+        var openDropdowns = document.querySelectorAll('.nav-dropdown.open');
+        openDropdowns.forEach(function(dd) { dd.classList.remove('open'); });
+      }
+    });
+    
+    console.log('[Navbar] Dropdown handlers initialized for ' + dropdownToggles.length + ' dropdowns');
+    
+    // Phone button functionality (phoneBtn already declared at top of function)
+    if (phoneBtn) {
+      phoneBtn.addEventListener('click', function() {
+        // Get phone number from placeholder in page or use default
+        const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
+        const phoneNumber = phoneLinks.length > 0 
+          ? phoneLinks[0].getAttribute('href').replace('tel:', '')
+          : '[business_phone]';
+        
+        window.location.href = 'tel:' + phoneNumber;
+        console.log('[Navbar] Phone button clicked');
+      });
+    }
+    
+    console.log('[Navbar] Mobile menu initialized successfully');
+    
+    // === WHATSAPP BUTTON VISIBILITY FIX ===
+    // Ensure WhatsApp floating button is hidden on desktop and visible on mobile
+    // IMPORTANT: Only target the floating button by its class, NOT generic wa.me links
+    const handleWhatsAppVisibility = function() {
+      const whatsappBtn = document.querySelector('.whatsapp-float');
+      if (whatsappBtn) {
+        const isDesktop = window.innerWidth >= 769;
+        if (isDesktop) {
+          whatsappBtn.style.setProperty('display', 'none', 'important');
+          whatsappBtn.style.setProperty('visibility', 'hidden', 'important');
+          whatsappBtn.style.setProperty('opacity', '0', 'important');
+          whatsappBtn.style.setProperty('pointer-events', 'none', 'important');
+          console.log('[WhatsApp] Button hidden on desktop');
+        } else {
+          whatsappBtn.style.removeProperty('display');
+          whatsappBtn.style.removeProperty('visibility');
+          whatsappBtn.style.removeProperty('opacity');
+          whatsappBtn.style.removeProperty('pointer-events');
+          console.log('[WhatsApp] Button visible on mobile');
+        }
+      }
+    };
+    
+    // Run on load
+    handleWhatsAppVisibility();
+    
+    // Run on resize with debouncing
+    let resizeTimer;
+    window.addEventListener('resize', function() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(handleWhatsAppVisibility, 100);
+    });
+  });
+})();
+
+</script>
+  
+  <main>
+    <section class="index-hero-section" data-layout-spec="الرئيسية-hero" dir="rtl" data-hero-type="fullscreen-scrim">
+  <!-- Background Image -->
+  <div class="index-hero-bg-wrap">
+    <img data-hero-bg="true" data-placeholder="index-hero-image-1" data-context="A bright, warm archival courtyard scene: sunlit cream and terracotta stucco walls with soft shadows, a quiet arched doorway, shallow recessed shelves in the architecture, scattered warm light casting gentle shapes, Mediterranean/Middle-Eastern literary atmosphere, documentary photography quality, calm and trustworthy, no people, no text" width="1200" height="700" src="/assets/site-index-hero-image-1.webp" alt="فناء أرشيفي هادئ بجدران جيرية دافئة وأبواب قوسية">
+  </div>
+
+  <!-- Scrim Overlay -->
+  <div class="index-hero-scrim" aria-hidden="true"></div>
+
+  <!-- Decorative starfield / radiant beam -->
+  <svg class="index-hero-starburst" data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMin slice">
+    <defs>
+      <radialGradient id="heroGlow" cx="70%" cy="15%" r="60%">
+        <stop offset="0%" stop-color="#2554C7" stop-opacity="0.22"></stop>
+        <stop offset="60%" stop-color="#1A3580" stop-opacity="0.10"></stop>
+        <stop offset="100%" stop-color="#1A3580" stop-opacity="0"></stop>
+      </radialGradient>
+    </defs>
+    <ellipse cx="420" cy="60" rx="320" ry="280" fill="url(#heroGlow)"></ellipse>
+  </svg>
+
+  <!-- Wall Plaque Decorative Motif -->
+  <div class="index-hero-plaque" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 160 90" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="156" height="86" rx="4" fill="rgba(240,237,232,0.82)" stroke="#DED7CE" stroke-width="1.5"></rect>
+      <text x="80" y="32" text-anchor="middle" font-family="Noto Serif Hebrew, serif" font-size="11" fill="#2554C7" font-weight="700" letter-spacing="0.04em">ספריה עברית</text>
+      <text x="80" y="50" text-anchor="middle" font-family="Assistant, sans-serif" font-size="9" fill="#6F746F">HEBREW LITERARY ARCHIVE</text>
+      <text x="80" y="72" text-anchor="middle" font-family="serif" font-size="16" fill="#2554C7" opacity="0.7">✶</text>
+    </svg>
+  </div>
+
+  <!-- Content Container -->
+  <div class="index-hero-container">
+    <div class="index-hero-card">
+      <!-- Label -->
+      <span class="index-hero-label">المكتبة العبرية الشاملة</span>
+
+      <!-- H1 -->
+      <h1 class="index-hero-h1">البيت الأصيل لكلّ الكتب العبرية في العالم</h1>
+
+      <!-- Subtitle H3 -->
+      <h3 class="index-hero-subtitle">اكتشف، استكشف، واحفظ الإرث الأدبي العبري عبر العصور — من أقدم المخطوطات إلى أحدث الإصدارات.</h3>
+
+      <!-- Metadata line -->
+      <p class="index-hero-meta">
+        <span class="index-hero-meta-item"><i class="fa-solid fa-book-open" aria-hidden="true"></i> جميع الأجناس الأدبية</span>
+        <span class="index-hero-meta-sep" aria-hidden="true">·</span>
+        <span class="index-hero-meta-item"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> عبر كل الحقب الزمنية</span>
+        <span class="index-hero-meta-sep" aria-hidden="true">·</span>
+        <span class="index-hero-meta-item"><i class="fa-solid fa-earth-asia" aria-hidden="true"></i> من كل بقاع الأرض</span>
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="index-hero-ctas">
+        <a href="/contact" class="index-hero-btn-primary">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          تواصل معنا
+        </a>
+        <a href="/about" class="index-hero-btn-secondary">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          اعرف المزيد عن المنصة
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Divider: shallow scalloped SVG gate-line edge -->
+  <div class="index-hero-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Gate-line metalwork accent -->
+      <path d="M0,64 L0,28 Q15,20 30,28 Q45,36 60,28 Q75,20 90,28 Q105,36 120,28 Q135,20 150,28 Q165,36 180,28 Q195,20 210,28 Q225,36 240,28 Q255,20 270,28 Q285,36 300,28 Q315,20 330,28 Q345,36 360,28 Q375,20 390,28 Q405,36 420,28 Q435,20 450,28 Q465,36 480,28 Q495,20 510,28 Q525,36 540,28 Q555,20 570,28 Q585,36 600,28 Q615,20 630,28 Q645,36 660,28 Q675,20 690,28 Q705,36 720,28 Q735,20 750,28 Q765,36 780,28 Q795,20 810,28 Q825,36 840,28 Q855,20 870,28 Q885,36 900,28 Q915,20 930,28 Q945,36 960,28 Q975,20 990,28 Q1005,36 1020,28 Q1035,20 1050,28 Q1065,36 1080,28 Q1095,20 1110,28 Q1125,36 1140,28 Q1155,20 1170,28 Q1185,36 1200,28 L1200,64 Z" fill="#FAF8F4"></path>
+    </svg>
+  </div>
+</section>
+
+    <section class="featured-products-section" id="featured-products" data-zappy-dynamic="true">
+      <div class="container">
+        <h2 class="section-title">מוצרים מומלצים</h2>
+        <div class="product-grid featured-grid" id="zappy-featured-products">
+          <div class="loading-products">טוען מוצרים...</div>
+        </div>
+        <div class="view-all-products">
+          <a href="/products" class="btn btn-primary">צפה בכל המוצרים →</a>
+        </div>
+      </div>
+    </section>
+  
+
+    <section class="featured-categories-section" id="featured-categories" data-zappy-dynamic="true">
+      <div class="container">
+        <h2 class="section-title">קנו לפי קטגוריה</h2>
+        <div class="category-blocks" id="zappy-featured-categories">
+          <div class="loading-categories">טוען מוצרים...</div>
+        </div>
+      </div>
+    </section>
+  
+
+<section class="index-features-section" data-layout-spec="الرئيسية-features" dir="rtl">
+  <!-- Decorative asterisk motif -->
+  <div class="ifs-asterisk-top" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="14" y1="2" x2="14" y2="26" stroke="#2554C7" stroke-width="1.5" stroke-linecap="round" opacity="0.5"></line>
+      <line x1="2" y1="14" x2="26" y2="14" stroke="#2554C7" stroke-width="1.5" stroke-linecap="round" opacity="0.5"></line>
+      <line x1="5.37" y1="5.37" x2="22.63" y2="22.63" stroke="#2554C7" stroke-width="1.5" stroke-linecap="round" opacity="0.5"></line>
+      <line x1="22.63" y1="5.37" x2="5.37" y2="22.63" stroke="#2554C7" stroke-width="1.5" stroke-linecap="round" opacity="0.5"></line>
+    </svg>
+  </div>
+
+  <div class="ifs-container">
+    <!-- Centered intro block -->
+    <div class="ifs-intro">
+      <span class="ifs-eyebrow">مكتبة رقمية شاملة</span>
+      <h2 class="ifs-heading">كل ما كُتب بالعبرية — في مكان واحد</h2>
+      <p class="ifs-subheading">منصة الفهرس الأشمل للأدب العبري في العالم، تجمع بين الحفاظ على الموروث الثقافي وسهولة الاكتشاف والبحث لكل قارئ وباحث ومؤسسة.</p>
+    </div>
+
+    <!-- 3-card grid -->
+    <div class="ifs-grid">
+
+      <!-- Card 1: Complete bibliographic ambition -->
+      <article class="ifs-card">
+        <div class="ifs-card-icon" aria-hidden="true">
+          <svg data-element-type="icon" data-icon-type="svg" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="8" width="22" height="28" rx="2" stroke="#8FE8F6" stroke-width="1.4"></rect>
+            <rect x="11" y="4" width="22" height="28" rx="2" stroke="#2554C7" stroke-width="1.4" fill="none"></rect>
+            <line x1="15" y1="14" x2="29" y2="14" stroke="#2554C7" stroke-width="1.2" stroke-linecap="round" opacity="0.6"></line>
+            <line x1="15" y1="19" x2="29" y2="19" stroke="#2554C7" stroke-width="1.2" stroke-linecap="round" opacity="0.6"></line>
+            <line x1="15" y1="24" x2="23" y2="24" stroke="#2554C7" stroke-width="1.2" stroke-linecap="round" opacity="0.6"></line>
+          </svg>
+        </div>
+        <div class="ifs-card-body">
+          <h3 class="ifs-card-title">فهرس بيبليوغرافي شامل</h3>
+          <p class="ifs-card-text">نسعى إلى توثيق كل كتاب صدر باللغة العبرية منذ فجر الطباعة حتى اليوم — من الأسفار الدينية الكلاسيكية إلى الروايات المعاصرة، ومن دور النشر الكبرى إلى المطبوعات المستقلة النادرة في كل أرجاء العالم.</p>
+        </div>
+        <figure class="ifs-card-image">
+          <img data-placeholder="index-features-image-1" data-context="A beautifully organized library catalog page showing Hebrew book entries with elegant typography, bibliographic metadata, and archival card-catalog aesthetic on warm ivory background" width="400" height="220" src="/assets/site-index-features-image-1.webp" alt="فهرس بيبليوغرافي للكتب العبرية">
+        </figure>
+      </article>
+
+      <!-- Card 2: Cross-generational literary discovery (center card with backplate) -->
+      <article class="ifs-card ifs-card--center">
+        <!-- Decorative backplate -->
+        <div class="ifs-backplate" aria-hidden="true"></div>
+
+        <div class="ifs-card-icon" aria-hidden="true">
+          <svg data-element-type="icon" data-icon-type="svg" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="22" cy="22" r="14" stroke="#8FE8F6" stroke-width="1.4"></circle>
+            <path d="M22 8 C22 8 30 16 22 22 C14 28 22 36 22 36" stroke="#2554C7" stroke-width="1.4" stroke-linecap="round" fill="none"></path>
+            <line x1="8" y1="22" x2="36" y2="22" stroke="#2554C7" stroke-width="1.2" stroke-linecap="round" opacity="0.5"></line>
+            <circle cx="22" cy="22" r="2.5" fill="#2554C7" opacity="0.7"></circle>
+          </svg>
+        </div>
+        <div class="ifs-card-body">
+          <h3 class="ifs-card-title">اكتشاف أدبي عبر الأجيال</h3>
+          <p class="ifs-card-text">تعبر مجموعتنا الحدود الزمنية — من شعراء الحسكلاه في القرن الثامن عشر إلى أصوات الجيل الجديد — مما يتيح لكل قارئ رحلة اكتشاف حقيقية تربط الماضي بالحاضر، وتكشف خيوط التأثير المتشابكة في النسيج الأدبي العبري.</p>
+        </div>
+        <figure class="ifs-card-image">
+          <img data-placeholder="index-features-image-2" data-context="A timeline-like visual of Hebrew books spanning different eras, showing ancient manuscripts alongside modern novels, representing cross-generational literary heritage on warm archival background" width="400" height="220" src="/assets/site-index-features-image-2.webp" alt="اكتشاف أدبي عبري عبر الأجيال">
+        </figure>
+      </article>
+
+      <!-- Card 3: Preservation of dispersed Hebrew publishing -->
+      <article class="ifs-card">
+        <div class="ifs-card-icon" aria-hidden="true">
+          <svg data-element-type="icon" data-icon-type="svg" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 34 L8 14 L22 8 L36 14 L36 34" stroke="#8FE8F6" stroke-width="1.4" stroke-linejoin="round" fill="none"></path>
+            <path d="M14 34 L14 24 L22 20 L30 24 L30 34" stroke="#2554C7" stroke-width="1.4" stroke-linejoin="round" fill="none"></path>
+            <line x1="8" y1="34" x2="36" y2="34" stroke="#2554C7" stroke-width="1.4" stroke-linecap="round"></line>
+            <circle cx="22" cy="14" r="2" fill="#8FE8F6" opacity="0.8"></circle>
+          </svg>
+        </div>
+        <div class="ifs-card-body">
+          <h3 class="ifs-card-title">صون تاريخ النشر العبري المتفرق</h3>
+          <p class="ifs-card-text">يعكس النشر العبري تاريخ شعب مبعثر عبر القارات — من وارسو وبرلين إلى بغداد ونيويورك وتل أبيب. نجمع هذه الإصدارات المتناثرة في فهرس موحد يحفظ ذاكرة دور نشر اندثرت وكتبًا كادت تُنسى.</p>
+        </div>
+        <figure class="ifs-card-image">
+          <img data-placeholder="index-features-image-3" data-context="A world map with scattered Hebrew publishing locations highlighted, showing books from different cities and eras like Warsaw, Baghdad, New York, Tel Aviv — representing the global dispersal of Hebrew publishing history" width="400" height="220" src="/assets/site-index-features-image-3.webp" alt="تاريخ النشر العبري في العالم">
+        </figure>
+      </article>
+
+    </div>
+    <!-- /ifs-grid -->
+
+    <!-- Supporting paragraph -->
+    <div class="ifs-support-block">
+      <div class="ifs-support-rule" aria-hidden="true"></div>
+      <p class="ifs-support-text">تُعدّ هذه المنصة مرفقًا ثقافيًا عامًا مفتوحًا للجميع — للقراء المتحمسين الذين يبحثون عن اكتشافات جديدة، وللباحثين الأكاديميين الذين يتتبعون المصادر، وللعائلات التي تسعى لاسترداد إرث أجدادها المكتوب، وللمؤسسات التعليمية والثقافية التي تحتاج إلى مرجع موثوق وشامل للأدب العبري في كل عصوره وأشكاله. نحن نؤمن بأن الكتاب العبري — أيًا كان مكان صدوره وزمانه — يستحق أن يُحفظ ويُعرف.</p>
+    </div>
+  </div>
+
+  <!-- Bottom diagonal paper-fold divider -->
+  <div class="ifs-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,64 L0,32 L1200,8 L1200,64 Z" fill="#FAF8F5"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="index-showcase-section" data-layout-spec="الرئيسية-showcase" dir="rtl">
+  <div class="showcase-container">
+    <!-- Content Column (START = RIGHT in RTL) -->
+    <div class="showcase-content">
+      <span class="showcase-eyebrow">مكتبة عبرية شاملة</span>
+      <h2 class="showcase-heading">ثراء الأدب العبري عبر العصور</h2>
+      <p class="showcase-lead">منذ فجر الكتابة العبرية حتى اليوم، تمتد رفوف هذه المكتبة الرقمية لتضمّ كل ما أنتجه القلم العبري — من المخطوطات الدينية القديمة والدواوين الشعرية الكلاسيكية، إلى الروايات المعاصرة وكتب الأطفال وأعمال الترجمة النادرة.</p>
+      <p class="showcase-body">هذا الفهرس الشامل هو المرجع الأوسع والأكثر دقة لثقافة وأدب اللغة العبرية في العالم، يجمع في مكان واحد كل ما كُتب بالعبرية على مر القرون.</p>
+
+      <ul class="showcase-domains" aria-label="مجالات المحتوى">
+        <li>
+          <span class="domain-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 2L10.5 6.5H15.5L11.5 9.5L13 14L9 11L5 14L6.5 9.5L2.5 6.5H7.5L9 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span>الشعر والأدب الكلاسيكي</span>
+        </li>
+        <li>
+          <span class="domain-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="2" width="12" height="14" rx="2" stroke="currentColor" stroke-width="1.4"></rect>
+              <path d="M6 6H12M6 9H12M6 12H9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span>الكتب الدينية والتوراتية</span>
+        </li>
+        <li>
+          <span class="domain-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.4"></circle>
+              <path d="M6 9C6 9 7 12 9 12C11 12 12 9 12 9C12 9 11 6 9 6C7 6 6 9 6 9Z" stroke="currentColor" stroke-width="1.4"></path>
+            </svg>
+          </span>
+          <span>الترجمات والأدب العالمي</span>
+        </li>
+        <li>
+          <span class="domain-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 14L3 6L9 3L15 6L15 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <rect x="6" y="9" width="6" height="5" rx="1" stroke="currentColor" stroke-width="1.4"></rect>
+            </svg>
+          </span>
+          <span>أدب الأطفال والناشئة</span>
+        </li>
+        <li>
+          <span class="domain-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 4H14V13C14 13.55 13.55 14 13 14H5C4.45 14 4 13.55 4 13V4Z" stroke="currentColor" stroke-width="1.4"></path>
+              <path d="M4 4C4 4 5 6 9 6C13 6 14 4 14 4" stroke="currentColor" stroke-width="1.4"></path>
+            </svg>
+          </span>
+          <span>الطبعات النادرة والتراثية</span>
+        </li>
+        <li>
+          <span class="domain-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 3V15M3 9H15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.4"></circle>
+            </svg>
+          </span>
+          <span>الدراسات الأكاديمية والبحثية</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Imagery Column (END = LEFT in RTL) -->
+    <div class="showcase-imagery">
+      <!-- Decorative starburst badge -->
+      <div class="showcase-starburst" aria-hidden="true">
+        <svg data-no-icon-edit="true" aria-hidden="true" width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <g opacity="0.85">
+            <path d="M32 4L34.5 28.5L58 32L34.5 35.5L32 60L29.5 35.5L6 32L29.5 28.5Z" fill="var(--primary)" opacity="0.18"></path>
+            <path d="M32 4L34.5 28.5L58 32L34.5 35.5L32 60L29.5 35.5L6 32L29.5 28.5Z" stroke="var(--primary)" stroke-width="1.2" fill="none"></path>
+            <path d="M32 14L33.5 29.5L48 32L33.5 34.5L32 50L30.5 34.5L16 32L30.5 29.5Z" stroke="var(--primary)" stroke-width="0.8" fill="none" opacity="0.5"></path>
+          </g>
+        </svg>
+        <span class="starburst-label">كل الكتب العبرية</span>
+      </div>
+
+      <!-- Large image tile -->
+      <figure class="showcase-tile showcase-tile--large">
+        <img data-placeholder="index-showcase-image-1" data-context="Atmospheric close-up of antique Hebrew books on wooden library shelves — warm amber light, worn leather spines with gold Hebrew lettering, soft bokeh background suggesting a historic archive or cultural library. Magazine editorial quality, reverent and scholarly mood." width="600" height="400" src="/assets/site-index-showcase-image-1.webp" alt="رفوف مكتبة تحتضن كتباً عبرية قديمة بأغلفة جلدية وعناوين ذهبية">
+      </figure>
+
+      <!-- Two smaller tiles -->
+      <div class="showcase-tiles-row">
+        <figure class="showcase-tile showcase-tile--small">
+          <img data-placeholder="index-showcase-image-2" data-context="Detail shot of open Hebrew book pages with elegant typography, soft natural light falling across yellowed pages showing Hebrew script — poetic, contemplative, archival atmosphere. Warm paper tones, high literary quality." width="280" height="200" src="/assets/site-index-showcase-image-2.webp" alt="صفحات مفتوحة من كتاب عبري قديم بخط أنيق">
+        </figure>
+        <figure class="showcase-tile showcase-tile--small">
+          <img data-placeholder="index-showcase-image-3" data-context="Curated stack of modern Hebrew books on a marble or stone surface in soft natural light — clean contemporary covers in muted pastels and navy, suggesting a cultural institution or literary discovery. Calm, editorial, refined." width="280" height="200" src="/assets/site-index-showcase-image-3.webp" alt="مجموعة كتب عبرية حديثة مرتبة بأناقة على سطح رخامي">
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom divider: gradient fade into deeper ink background with gate-break rule -->
+  <div class="showcase-divider-wrapper" aria-hidden="true">
+    <div class="showcase-rule-gate">
+      <span class="gate-line gate-line--right"></span>
+      <span class="gate-ornament" aria-hidden="true">
+        <svg data-no-icon-edit="true" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 2L11.2 8.8L18 10L11.2 11.2L10 18L8.8 11.2L2 10L8.8 8.8Z" fill="#0D1635" opacity="0.5"></path>
+        </svg>
+      </span>
+      <span class="gate-line gate-line--left"></span>
+    </div>
+    <div class="showcase-gradient-fade"></div>
+  </div>
+</section>
+
+<section class="index-stats-section" data-layout-spec="الرئيسية-stats" dir="rtl">
+  <!-- Constellation dots - outer margins only -->
+  <div class="index-stats-constellation index-stats-constellation--right" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 160 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="20" cy="40" r="1.5" fill="#FAF8F4" opacity="0.18"></circle>
+      <circle cx="60" cy="80" r="1" fill="#FAF8F4" opacity="0.12"></circle>
+      <circle cx="10" cy="130" r="2" fill="#FAF8F4" opacity="0.10"></circle>
+      <circle cx="80" cy="160" r="1.2" fill="#D8A7AD" opacity="0.22"></circle>
+      <circle cx="35" cy="220" r="1.5" fill="#FAF8F4" opacity="0.14"></circle>
+      <circle cx="100" cy="270" r="1" fill="#8FE8F6" opacity="0.15"></circle>
+      <circle cx="50" cy="320" r="1.8" fill="#FAF8F4" opacity="0.10"></circle>
+      <circle cx="120" cy="360" r="1.2" fill="#D8A7AD" opacity="0.18"></circle>
+      <line x1="20" y1="40" x2="60" y2="80" stroke="#FAF8F4" stroke-width="0.4" opacity="0.07"></line>
+      <line x1="60" y1="80" x2="10" y2="130" stroke="#FAF8F4" stroke-width="0.4" opacity="0.07"></line>
+      <line x1="35" y1="220" x2="100" y2="270" stroke="#D8A7AD" stroke-width="0.4" opacity="0.09"></line>
+    </svg>
+  </div>
+  <div class="index-stats-constellation index-stats-constellation--left" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 160 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="140" cy="60" r="1.5" fill="#FAF8F4" opacity="0.16"></circle>
+      <circle cx="100" cy="100" r="1" fill="#FAF8F4" opacity="0.12"></circle>
+      <circle cx="150" cy="150" r="2" fill="#D8A7AD" opacity="0.14"></circle>
+      <circle cx="80" cy="200" r="1.2" fill="#FAF8F4" opacity="0.10"></circle>
+      <circle cx="130" cy="260" r="1.5" fill="#8FE8F6" opacity="0.13"></circle>
+      <circle cx="60" cy="310" r="1" fill="#FAF8F4" opacity="0.16"></circle>
+      <circle cx="110" cy="370" r="1.8" fill="#D8A7AD" opacity="0.18"></circle>
+      <line x1="140" y1="60" x2="100" y2="100" stroke="#FAF8F4" stroke-width="0.4" opacity="0.07"></line>
+      <line x1="80" y1="200" x2="130" y2="260" stroke="#D8A7AD" stroke-width="0.4" opacity="0.09"></line>
+    </svg>
+  </div>
+
+  <div class="index-stats-container">
+    <!-- Centered intro block -->
+    <div class="index-stats-intro">
+      <p class="index-stats-eyebrow">مرجعنا الأدبي</p>
+      <h2 class="index-stats-heading">المرجع الشامل للأدب العبري في العالم</h2>
+      <p class="index-stats-subtext">منذ فجر الكتابة العبرية حتى اليوم، يضمّ هذا المنصة أضخم فهرس رقمي للكتب العبرية على مستوى العالم — مشروع ثقافي مستدام يصون التراث الأدبي ويجعله في متناول الجميع، جيلاً بعد جيل.</p>
+    </div>
+
+    <!-- Metrics row -->
+    <div class="index-stats-metrics">
+      <article class="index-stats-metric">
+        <h3 class="index-stats-number">٣٠٠٬٠٠٠+</h3>
+        <p class="index-stats-label">كتاب عبري مُفهرَس من جميع أنحاء العالم، يغطي كل العصور والأجناس الأدبية</p>
+      </article>
+
+      <div class="index-stats-divider" aria-hidden="true"></div>
+
+      <article class="index-stats-metric">
+        <h3 class="index-stats-number">٣٠٠٠+</h3>
+        <p class="index-stats-label">عام من الإنتاج الأدبي العبري، من المخطوطات القديمة إلى الإصدارات المعاصرة</p>
+      </article>
+
+      <div class="index-stats-divider" aria-hidden="true"></div>
+
+      <article class="index-stats-metric">
+        <h3 class="index-stats-number">١٢٠+</h3>
+        <p class="index-stats-label">تصنيفاً وتخصصاً أدبياً، من الشعر والرواية إلى الفلسفة والعلوم والتراث الديني</p>
+      </article>
+
+      <div class="index-stats-divider" aria-hidden="true"></div>
+
+      <article class="index-stats-metric">
+        <h3 class="index-stats-number">مفتوح</h3>
+        <p class="index-stats-label">للجميع — مهمة ثقافية عامة لحفظ الأدب العبري وإتاحته لكل باحث وقارئ ومهتم</p>
+      </article>
+    </div>
+  </div>
+
+  <!-- Bottom wave divider transitioning to next section -->
+  <div class="index-stats-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,90 L0,52 Q120,28 240,44 T480,36 Q600,28 720,44 T960,36 Q1080,28 1200,44 T1440,40 L1440,90 Z" fill="var(--bg-light)" opacity="0.06"></path>
+      <path d="M0,90 L0,58 Q180,34 360,50 T720,40 Q900,30 1080,48 T1440,44 L1440,90 Z" fill="var(--bg-light)" opacity="0.10"></path>
+      <path d="M0,90 L0,64 Q200,42 400,58 T800,48 Q1000,38 1200,54 T1440,50 L1440,90 Z" fill="var(--bg-light)"></path>
+    </svg>
+  </div>
+</section>
+
+<section class="index-cta-section" data-layout-spec="الرئيسية-cta" dir="rtl">
+  <div class="index-cta-container">
+    <div class="index-cta-panel">
+      <!-- Corner bracket motifs -->
+      <span class="index-cta-corner index-cta-corner--start-top" aria-hidden="true">
+        <svg data-no-icon-edit="true" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 2H2V32" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+        </svg>
+      </span>
+      <span class="index-cta-corner index-cta-corner--end-bottom" aria-hidden="true">
+        <svg data-no-icon-edit="true" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 30H30V0" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+        </svg>
+      </span>
+
+      <div class="index-cta-inner">
+        <!-- Decorative asterisk ornament -->
+        <span class="index-cta-ornament" aria-hidden="true">
+          <svg data-no-icon-edit="true" aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="14" y1="0" x2="14" y2="28" stroke="currentColor" stroke-width="1.5"></line>
+            <line x1="0" y1="14" x2="28" y2="14" stroke="currentColor" stroke-width="1.5"></line>
+            <line x1="2.93" y1="2.93" x2="25.07" y2="25.07" stroke="currentColor" stroke-width="1.5"></line>
+            <line x1="25.07" y1="2.93" x2="2.93" y2="25.07" stroke="currentColor" stroke-width="1.5"></line>
+          </svg>
+        </span>
+
+        <h2 class="index-cta-heading">انضم إلى مشروع توثيق الأدب العبري</h2>
+        <p class="index-cta-body">هل أنت باحث، مؤسسة ثقافية، أو مهتم بدعم هذا المشروع الفريد؟ نرحب بكل تعاون يُسهم في بناء أشمل مكتبة رقمية للكتب العبرية في العالم — من التراث الكلاسيكي إلى الإبداع المعاصر. تواصل معنا لاستكشاف سُبل المشاركة والدعم المؤسسي.</p>
+
+        <div class="index-cta-actions">
+          <a href="/contact" class="index-cta-btn-primary">تواصل معنا</a>
+          <a href="/about" class="index-cta-btn-secondary">تعرّف على الرؤية</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+  
+  <footer class="site-footer"><div class="footer-container"><div class="footer-top"><div class="footer-col footer-brand"><img src="/assets/2-logo.webp" alt="עברית 2 (לא רשמי)" class="logo"><p class="footer-tagline">وجهتك الثقافية والأدبية للكتب العبرية حول العالم — مساحة هادئة للمعرفة والتراث.</p><div class="footer-social"><a href="[facebook_handle]" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="[instagram_handle]" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="[whatsapp_handle]" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a></div></div><div class="footer-col footer-links"><h4 class="footer-heading">روابط سريعة</h4><ul class="footer-nav"><li><a href="/features">المميزات</a></li><li><a href="/about">من نحن</a></li><li><a href="/contact">اتصل بنا</a></li></ul></div><div class="footer-col footer-contact-col"><h4 class="footer-heading">تواصل معنا</h4><ul class="footer-contact"><li><span class="contact-icon"><i class="fas fa-envelope"></i></span><span class="contact-text"><a href="mailto:[business_email]">[business_email]</a></span></li><li><span class="contact-icon"><i class="fas fa-phone"></i></span><span class="contact-text"><a href="tel:[business_phone]">[business_phone]</a></span></li><li><a href="/"><span class="contact-icon"><i class="fas fa-map-marker-alt"></i></span><span class="contact-text">[business_address]</span></a></li></ul></div><div class="footer-col footer-about"><h4 class="footer-heading">عن المنصة</h4><p class="footer-about-text">عברית 2 (לא רשמי) هي منصة ثقافية وأدبية غير رسمية تُعنى بالأدب العبري، وتسعى إلى تقريب القراء من روائع الكتب والفكر في مساحة رقمية راقية وهادئة.</p><div class="footer-divider-accent"></div></div></div><div class="footer-bottom"><div class="footer-bottom-inner"><span class="footer-copy">© 2026 עברית 2 (לא רשמי). جميع الحقوق محفوظة.</span><div class="footer-legal"><a href="/privacy">سياسة الخصوصية</a><span class="footer-sep">·</span><a href="/terms">الشروط والأحكام</a><span class="separator">|</span>
+            <a href="/return-policy" aria-label="מדיניות החזרות">
+              מדיניות החזרות
+            </a><span class="footer-sep">·</span><a href="/accessibility">إمكانية الوصول</a><span class="footer-sep">·</span><a href="https://zappy5.com" target="_blank" class="zappy-attribution">Generated by Zappy</a></div></div></div></div></footer>
+  
+  <a href="https://wa.me/[whatsapp_handle]" class="whatsapp-float" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  
+  <div data-integration="accessibility:toolbar"></div>
+
+    <script src="/script.js"></script>
+
+    <script id="zappy-mobile-submenu-script">
+    (function() {
+      function initMobileSubmenuToggles() {
+        if (window.innerWidth > 768) {
+          document.querySelectorAll('.mobile-submenu-toggle').forEach(function(btn) { btn.remove(); });
+          document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) { menu.classList.remove('mobile-expanded'); });
+          return;
+        }
+        var items = document.querySelectorAll('.nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu)');
+        items.forEach(function(li) {
+          if (li.querySelector('.mobile-submenu-toggle')) return;
+          var submenu = li.querySelector('.sub-menu');
+          var parentLink = li.querySelector(':scope > a');
+          if (!submenu || !parentLink) return;
+          var toggleBtn = document.createElement('button');
+          toggleBtn.className = 'mobile-submenu-toggle';
+          toggleBtn.setAttribute('aria-label', 'Toggle submenu');
+          toggleBtn.setAttribute('type', 'button');
+          parentLink.insertAdjacentElement('afterend', toggleBtn);
+          toggleBtn.addEventListener('click', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) {
+              if (menu !== submenu) { menu.classList.remove('mobile-expanded'); var t = menu.parentElement.querySelector('.mobile-submenu-toggle'); if(t) t.classList.remove('expanded'); }
+            });
+            submenu.classList.toggle('mobile-expanded');
+            toggleBtn.classList.toggle('expanded');
+          });
+        });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initMobileSubmenuToggles); }
+      else { initMobileSubmenuToggles(); }
+      var resizeTimer; window.addEventListener('resize', function() { clearTimeout(resizeTimer); resizeTimer = setTimeout(initMobileSubmenuToggles, 250); });
+      // Re-initialize when mobile menu becomes visible (MutationObserver)
+      var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.type === 'attributes') {
+            var target = mutation.target;
+            if (target.classList && (target.classList.contains('active') || target.classList.contains('open'))) {
+              setTimeout(initMobileSubmenuToggles, 100);
+            }
+          }
+        });
+      });
+      setTimeout(function() {
+        document.querySelectorAll('.mobile-menu, .nav-menu, #navMenu, nav').forEach(function(menu) {
+          observer.observe(menu, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+      }, 500);
+    })();
+    </script>
+</body>
+</html>
